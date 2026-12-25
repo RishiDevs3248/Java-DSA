@@ -1,5 +1,6 @@
 public class CatalansNumber {
 
+    // memo
     public static int CN (int n, int dp[]){
         if(dp[n] != -1){
             return dp[n];
@@ -14,7 +15,7 @@ public class CatalansNumber {
             if (dp[i] == -1) {
                 dp[i] = CN(i, dp);
             }
-            
+
             if (dp[n - i - 1] == -1) {
                 dp[n - i - 1] = CN(n - i - 1, dp);
             }
@@ -29,6 +30,21 @@ public class CatalansNumber {
         return ans;
     }
 
+
+    // Tab
+    public static int CNTab (int n){
+        int dp[] = new int[n + 1];
+        dp[0] = dp[1] = 1;
+
+        for (int i = 2; i <= n; i++) {
+            for(int j = 0; j < i; j++){
+                dp[i] += dp[j] * dp[i-j-1];
+            }
+        }
+
+        return dp[n];
+    }
+
     public static void main(String[] args) {
         int n = 4;
         int dp[] = new int[n+1];
@@ -36,6 +52,7 @@ public class CatalansNumber {
             dp[i] = -1;
         }
         System.out.println(CN(n, dp));
+        System.out.println(CNTab(n));
     }
     
 }
