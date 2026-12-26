@@ -45,6 +45,12 @@ public class CatalansNumber {
         return dp[n];
     }
 
+
+    /*
+    * similar question (que solved by catalan no.)
+    * 1. count BST
+    * 2. Mountain Range
+    */ 
     public static void main(String[] args) {
         int n = 4;
         int dp[] = new int[n+1];
